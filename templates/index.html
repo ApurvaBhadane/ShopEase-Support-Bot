@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEase Support Bot</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Segoe UI, Arial, sans-serif; background: #eef1f6; margin: 0; display: flex; justify-content: center; padding: 20px; }
+  .chat { width: 100%; max-width: 520px; height: 90vh; background: #fff; border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.12); display: flex; flex-direction: column; overflow: hidden; }
+  header { background: #5779de; color: #faf8f8; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 17px; margin: 0; }
+  header button { background: rgba(255,255,255,.2); color: #fff; border: 0; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+  #messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; line-height: 1.4; font-size: 15px; }
+  .bot { background: #e9edf5; align-self: flex-start; }
+  .user { background: #2d5be3; color: #fff; align-self: flex-end; }
+  .chips { padding: 0 16px 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { border: 1px solid #2d5be3; background: #fff; color: #2d5be3; border-radius: 16px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+  form { display: flex; border-top: 1px solid #ddd; }
+  input { flex: 1; border: 0; padding: 14px; font-size: 15px; outline: none; }
+  form button { border: 0; background: #2d5be3; color: #fff; padding: 0 22px; cursor: pointer; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="chat">
+  <header><h1>ShopEase Support Bot</h1><button id="reset">New chat</button></header>
+  <div id="messages"></div>
+  <div class="chips">
+    <button>Track my order</button><button>Return policy</button>
+    <button>Payment methods</button><button>Any offers?</button><button>Talk to a our Agent</button>
+  </div>
+  <form id="form">
+    <input id="input" placeholder="Type your message..." autocomplete="off" autofocus>
+    <button type="submit">Send</button>
+  </form>
+</div>
+<script>
+const box = document.getElementById("messages");
+const input = document.getElementById("input");
+
+function add(text, who) {
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  d.textContent = text;           // textContent prevents HTML injection
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function send(text) {
+  if (!text.trim()) return;
+  add(text, "user");
+  const res = await fetch("/chat", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({message: text})
+  });
+  const data = await res.json();
+  add(data.reply, "bot");
+}
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault(); send(input.value); input.value = "";
+});
+document.querySelectorAll(".chips button").forEach(b =>
+  b.addEventListener("click", () => send(b.textContent)));
+document.getElementById("reset").addEventListener("click", async () => {
+  await fetch("/reset", {method: "POST"}); box.innerHTML = ""; add("Chat cleared. How can I help?", "bot");
+});
+add("Hi! I'm the ShopEase support bot. Ask me about orders, returns, refunds, shipping or payments.", "bot");
+</script>
+</body>
+</html>

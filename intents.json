@@ -1,0 +1,254 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey there",
+        "good morning",
+        "good evening",
+        "hello bot",
+        "hey",
+        "is anyone there",
+        "hi there"
+      ],
+      "responses": [
+        "Hello! Welcome to ShopEase support. How can I help you today?",
+        "Hi there! I can help with orders, returns, shipping and more. What do you need?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "talk to you later",
+        "i am done",
+        "that is all",
+        "exit",
+        "have a nice day"
+        
+      ],
+      "responses": [
+        "Goodbye! Thanks for shopping with ShopEase.",
+        "Bye! Come back anytime if you need help."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "thanks a lot",
+        "that was helpful",
+        "great thanks",
+        "thank you so much",
+        "appreciate it"
+      ],
+      "responses": [
+        "You're welcome! Anything else I can help with?",
+        "Happy to help! Let me know if you need anything else."
+      ]
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "where is my order",
+        "track my order",
+        "order status",
+        "has my order shipped",
+        "when will my package arrive",
+        "track my package",
+        "i want to know my order status",
+        "where is my parcel",
+        "check my delivery"
+      ],
+      "needs_order_id": true,
+      "responses": [
+        "Order {order_id} is on its way and should arrive within 2-3 business days."
+      ]
+    },
+    {
+      "tag": "cancel_order",
+      "patterns": [
+        "cancel my order",
+        "i want to cancel an order",
+        "please cancel my purchase",
+        "how do i cancel",
+        "stop my order",
+        "i changed my mind about my order",
+        "cancel order"
+      ],
+      "needs_order_id": true,
+      "responses": [
+        "Order {order_id} has been marked for cancellation. You will get a confirmation email shortly."
+      ]
+    },
+    {
+      "tag": "return_policy",
+      "patterns": [
+        "what is your return policy",
+        "can i return an item",
+        "how many days to return",
+        "return policy",
+        "i want to return a product",
+        "how do returns work",
+        "can i send this back"
+      ],
+      "responses": [
+        "You can return most items within 30 days of delivery if they are unused and in original packaging."
+      ],
+      "followup": {
+        "question": "Would you like the steps to start a return?",
+        "yes": "Sure! 1) Go to My Orders. 2) Select the item and click 'Return'. 3) Print the label and drop the parcel at any courier point.",
+        "no": "No problem. Let me know if you need anything else."
+      }
+    },
+    {
+      "tag": "refund",
+      "patterns": [
+        "when will i get my refund",
+        "refund status",
+        "where is my money",
+        "how long does a refund take",
+        "i have not received my refund",
+        "money back",
+        "refund"
+      ],
+      "responses": [
+        "Refunds are processed within 5-7 business days after we receive the returned item, back to your original payment method."
+      ]
+    },
+    {
+      "tag": "shipping_info",
+      "patterns": [
+        "how long does shipping take",
+        "shipping charges",
+        "do you offer free delivery",
+        "delivery time",
+        "do you ship internationally",
+        "shipping cost",
+        "how much is delivery"
+      ],
+      "responses": [
+        "Standard delivery takes 3-5 business days. Shipping is free on orders above Rs. 500, otherwise Rs. 49."
+      ]
+    },
+    {
+      "tag": "payment_methods",
+      "patterns": [
+        "what payment methods do you accept",
+        "can i pay with upi",
+        "do you accept credit cards",
+        "is cash on delivery available",
+        "payment options",
+        "how can i pay",
+        "do you take debit cards",
+        "is cod available",
+        "cash on delivery",
+        "can i pay on delivery",
+        "do you have cod"
+      ],
+      "responses": [
+        "We accept UPI, credit and debit cards, net banking, wallets and cash on delivery."
+      ]
+    },
+    {
+      "tag": "discounts",
+      "patterns": [
+        "do you have any offers",
+        "discount codes",
+        "any coupons available",
+        "is there a sale going on",
+        "promo code",
+        "how do i get a discount",
+        "current deals"
+      ],
+      "responses": [
+        "Use code WELCOME10 for 10% off your first order.",
+        "ON orders you will get bonus point!!"
+      ]
+    },
+    {
+      "tag": "account_help",
+      "patterns": [
+        "i forgot my password",
+        "how do i reset my password",
+        "i cannot log in",
+        "change my email address",
+        "how to create an account",
+        "update my profile",
+        "my account is locked"
+      ],
+      "responses": [
+        "Click 'Forgot Password' on the login page and we will email you a reset link. For other account changes, go to Profile > Settings."
+      ]
+    },
+    {
+      "tag": "product_availability",
+      "patterns": [
+        "is this item in stock",
+        "when will it be back in stock",
+        "is the product available",
+        "do you have this in size large",
+        "out of stock",
+        "will you restock this",
+        "check availability"
+      ],
+      "responses": [
+        "Stock is shown on each product page. If an item is sold out, click 'Notify Me' and we will email you when it is back."
+      ]
+    },
+    {
+      "tag": "contact_support",
+      "patterns": [
+        "how can i contact you",
+        "customer care number",
+        "support email",
+        "what are your working hours",
+        "i want to call someone",
+        "contact details",
+        "phone number"
+      ],
+      "responses": [
+        "You can reach us at support@shopease.example",
+        "You can call us on our Toll free no.1800-123-456 from Monday to Saturday, 9 AM to 6 PM."
+      
+      ]
+    },
+    {
+      "tag": "human_agent",
+      "patterns": [
+        "talk to a human",
+        "connect me to an agent",
+        "i want to speak to a person",
+        "real person please",
+        "transfer me to support staff",
+        "human agent"
+      ],
+      "responses": [
+        "I'm connecting you to a human agent. Please wait, or email support@shopease.example with your order ID."
+      ]
+    },
+    {
+      "tag": "bot_identity",
+      "patterns": [
+        "who are you",
+        "what can you do",
+        "are you a robot",
+        "what is your name",
+        "help",
+        "what can i ask you"
+      ],
+      "responses": [
+        "I'm ShopEase's support bot. I can help with order tracking, cancellations, returns, refunds, shipping, payments, offers and account issues."
+      ]
+    }
+  ],
+  "fallback_responses": [
+    "Sorry, I didn't understand that. You can ask about orders, returns, refunds, shipping, payments or offers.",
+    "I'm not sure I got that. Could you rephrase? Type 'help' to see what I can do."
+  ]
+}
